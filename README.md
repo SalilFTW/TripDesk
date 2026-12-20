@@ -59,3 +59,17 @@ To ensure the project uses Python 3.11, initialize it with:
 
 bash
 uv init --python 3.11
+
+
+## Errors & Fixes
+
+### 1. `.env` Variable Name & Syntax Errors
+- **Error 1 (`python-dotenv` parse failure):**
+  `python-dotenv could not parse statement starting at line 4`
+  - **Cause:** Line 4 in `.env` had a space in the variable name (`DEFAULT_ORIGIN IATA="DEL"`) instead of an underscore.
+  - **Fix:** Renamed it to `DEFAULT_ORIGIN_IATA="DEL"`.
+
+- **Error 2 (`ValueError: DATABASE_URL is missing`):**
+  `ValueError: DATABASE_URL is missing. Please add your Render PostgreSQL External Database URL to .env`
+  - **Cause:** `backend.py` (`get_database_url()`) reads `os.getenv("DATABASE_URL")`, but `.env` defined the connection string under `postgress_externalDB_URL`.
+  - **Fix:** Renamed `postgress_externalDB_URL` to `DATABASE_URL` in `.env`.
